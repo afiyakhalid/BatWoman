@@ -1,3 +1,5 @@
+
+
 "use client";
 
 import Link from "next/link";
@@ -5,8 +7,7 @@ import { useParams } from "next/navigation";
 import { ArrowLeft, AlertCircle } from "lucide-react";
 import { useOrder } from "@/hooks/useOrders";
 
-import OrderTimeline from "@/components/orders/OrderTimeline";
-import OrderTrackingCard from "@/components/orders/OrderTrackingCard";
+// import OrderTrackingCard from "@/components/orders/OrderTrackingCard";
 import ShippingAddressCard from "@/components/orders/ShippingAddressCard";
 import OrderItemsCard from "@/components/orders/OrderItemsCard";
 import OrderSummaryCard from "@/components/orders/OrderSummaryCard";
@@ -52,12 +53,16 @@ export default function OrderDetailsPage() {
             <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-[#f4eee6] text-[#8C6D4F]">
               <AlertCircle size={24} />
             </div>
+
             <h2 className="font-[var(--font-playfair)] text-2xl sm:text-3xl text-neutral-900 font-normal">
               Order Record Not Found
             </h2>
+
             <p className="mt-3 text-xs leading-relaxed text-neutral-500 max-w-md mx-auto">
-              We were unable to retrieve the archives for order #{orderId}. The identifier may be incorrect or undergoing database synchronisation.
+              We were unable to retrieve the archives for order #{orderId}.
+              The identifier may be incorrect or undergoing database synchronisation.
             </p>
+
             <div className="mt-8">
               <Link
                 href="/customer/orders"
@@ -76,6 +81,7 @@ export default function OrderDetailsPage() {
   return (
     <main className="min-h-screen bg-[#faf8f5] py-10 sm:py-16">
       <section className="mx-auto max-w-7xl px-4 sm:px-8 lg:px-12">
+
         {/* TOP NAVIGATION LINK */}
         <div className="mb-8">
           <Link
@@ -93,6 +99,7 @@ export default function OrderDetailsPage() {
             <h1 className="font-[var(--font-playfair)] text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-neutral-900">
               Order #{order.orderNumber}
             </h1>
+
             <p className="mt-2 text-xs sm:text-sm text-neutral-500 tracking-wide">
               {order.items.length}{" "}
               {order.items.length === 1 ? "abaya" : "abayas"} · Review your order details
@@ -106,25 +113,21 @@ export default function OrderDetailsPage() {
 
         {/* MAIN GRID LAYOUT */}
         <div className="grid gap-8 lg:grid-cols-[2fr_1fr] lg:items-start">
-          {/* LEFT COLUMN: Main Details & Updates */}
+
+          {/* LEFT COLUMN */}
           <div className="space-y-8">
-            {/* Timeline / Status */}
-            <OrderTimeline
-              status={order.status}
-              createdAt={order.createdAt}
-            />
 
-            {/* Shipment Tracking */}
-            <OrderTrackingCard orderId={orderId} />
 
-            {/* Shipping Address Details */}
+
+            {/* SHIPPING ADDRESS */}
             <ShippingAddressCard address={order.shippingAddress} />
 
-            {/* List of Items Purchased */}
+            {/* PURCHASED ITEMS */}
             <OrderItemsCard items={order.items} />
+
           </div>
 
-          {/* RIGHT COLUMN: Order Financial Summary (Sticky on Desktop) */}
+          {/* RIGHT COLUMN: ORDER SUMMARY */}
           <div className="lg:sticky lg:top-8">
             <OrderSummaryCard
               subtotal={order.subtotal}
@@ -133,6 +136,7 @@ export default function OrderDetailsPage() {
               total={order.total}
             />
           </div>
+
         </div>
       </section>
     </main>
