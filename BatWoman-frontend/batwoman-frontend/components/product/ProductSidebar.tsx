@@ -23,16 +23,6 @@ const FABRICS = [
   "Velvet",
 ];
 
-const COLORS = [
-  { name: "Black", hex: "#111111" },
-  { name: "Onyx", hex: "#222222" },
-  { name: "Sand", hex: "#D8C7B5" },
-  { name: "Ivory", hex: "#FDFBF7" },
-  { name: "Olive", hex: "#555D42" },
-  { name: "Navy", hex: "#1B2430" },
-  { name: "Brown", hex: "#4A3728" },
-];
-
 export default function ProductSidebar({
   isOpen,
   onClose,
@@ -47,7 +37,6 @@ export default function ProductSidebar({
     category: true,
     price: true,
     fabric: false,
-    color: false,
   });
 
   const toggleSection = (section: string) => {
@@ -278,55 +267,6 @@ export default function ProductSidebar({
                       `}
                     >
                       {fabric}
-                    </button>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-
-          {/* COLOR */}
-          <div className="py-4">
-            <button
-              type="button"
-              onClick={() => toggleSection("color")}
-              className="flex w-full items-center justify-between text-left text-xs uppercase tracking-[0.2em] font-medium text-black"
-            >
-              <span>Color</span>
-              {openSections.color ? (
-                <ChevronUp size={14} strokeWidth={1.5} />
-              ) : (
-                <ChevronDown size={14} strokeWidth={1.5} />
-              )}
-            </button>
-
-            {openSections.color && (
-              <div className="mt-4 flex flex-wrap gap-2.5">
-                {COLORS.map((col) => {
-                  const isSelected = filters.color === col.name;
-                  return (
-                    <button
-                      key={col.name}
-                      type="button"
-                      onClick={() =>
-                        updateFilter({
-                          color: isSelected ? undefined : col.name,
-                        })
-                      }
-                      className={`
-                        flex items-center gap-2 border py-1.5 px-3 text-[11px] uppercase tracking-[0.15em] transition rounded-none
-                        ${
-                          isSelected
-                            ? "border-black bg-neutral-100 text-black font-medium"
-                            : "border-neutral-200 text-neutral-600 hover:border-black"
-                        }
-                      `}
-                    >
-                      <span
-                        className="h-2.5 w-2.5 border border-neutral-300"
-                        style={{ backgroundColor: col.hex }}
-                      />
-                      <span>{col.name}</span>
                     </button>
                   );
                 })}
