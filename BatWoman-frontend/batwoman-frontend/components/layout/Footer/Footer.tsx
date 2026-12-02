@@ -108,10 +108,10 @@ export default function Footer() {
                 <Mail size={18} />
 
                 <a
-                  href="mailto:zubaydabya3@gmail.com"
+                  href="mailto:zubaydabya3.cc@gmail.com"
                   className="transition hover:text-black"
                 >
-                  zubaydabya3@gmail.com
+                  zubaydabya3.cc@gmail.com
                 </a>
               </div>
 
@@ -218,7 +218,7 @@ export default function Footer() {
                 </p>
 
                 <a
-                  href="mailto:zubaydabya3@gmail.com"
+                  href="mailto:zubaydabya3.cc@gmail.com"
                   className="
                     mt-4
                     inline-block
@@ -230,7 +230,7 @@ export default function Footer() {
                     hover:text-neutral-500
                   "
                 >
-                  zubaydabya3@gmail.com
+                  zubaydabya3.cc@gmail.com
                 </a>
 
               </div>
